@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Quasi-amicable numbers are rare: x·exp(−(log x)^(1/2−ε)) and a convergent reciprocal sum"
+  description: >-
+    For every 0 < ε < 1/2, the number of quasi-amicable (betrothed) integers n ≤ x, i.e. members of a pair n ≠ m with
+    σ(n) = σ(m) = n + m + 1, is at most x·exp(−(log x)^(1/2−ε)) for all large x. This is below x/(log x)^B for every B,
+    the bound Pollack and Pomerance (2013) said they expected; their proved bound was O(x(log log x)^4/(log x)^(1/2)).
+    As a corollary, the sum of the reciprocals of the quasi-amicable numbers converges.
+    Production: the paper proof and the Lean formalization were produced by AI agents (Gemini, Google; Claude,
+    Anthropic) in a project run by Doug Phillips. He set the goals, directed the work and is responsible for this
+    entry, but he did not independently verify the mathematics. Correctness of the stated theorems rests on the
+    kernel checks recorded here. No human mathematician has yet reviewed the work.
+  authors:
+    - "Doug Phillips"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Doug Phillips"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N25"]
+
+sources:
+  - title: "On the distribution of some integers related to perfect and amicable numbers"
+    authors:
+      - "Paul Pollack"
+      - "Carl Pomerance"
+    type: "article"
+    location: "Colloquium Mathematicum 130 (2013), 169–182"
+    relationship: background
+    note: "Theorem 1.2 (δ = 1) gives O(x(log log x)^4/(log x)^(1/2)); the authors expect at most x/(log x)^B for every B."
+  - title: "Quasi-amicable numbers are rare"
+    authors:
+      - "Paul Pollack"
+    type: "article"
+    location: "2011; listed at https://www.pollack-math.net/research.html"
+    relationship: background
+    note: "First proof that the quasi-amicable numbers have density zero."
+  - title: "Amicable numbers"
+    authors:
+      - "Paul Pollack"
+    type: "preprint"
+    location: "arXiv:2610.05661"
+    relationship: other
+    note: "The proof here adapts this argument for ordinary amicable numbers to the shift +1."
+  - title: "amicable-numbers-lean"
+    type: "formalization"
+    location: "https://github.com/twonth/amicable-numbers-lean (commit cf43f38c7e1ba46c7825a5d2a2f0ebe85865089c)"
+    relationship: other
+    note: "Analytic inputs reused, bundled in Solution.lean under their own licenses (THIRD_PARTY.md)."
+
+related_formalizations:
+  - id: "https://github.com/twonth/amicable-numbers-lean"
+    relationship: builds-on
+    note: "Lean formalization of Pollack's amicable-number bound; seven of its files and one AxiomMath file are reused."
+
+status:
+  scope: >-
+    Both Challenge statements are proved in full. A quasi-amicable number is a positive n with some positive m ≠ n
+    and σ(n) = σ(m) = n + m + 1; the count is over integers in [1, ⌊x⌋]. Infinitude of quasi-amicable pairs and the
+    parity question (whether a pair can have members of the same parity) are not addressed. The stronger bound
+    x·L(x)^(−c) of Pollack's amicable-number theorem is not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["gemini"]
+      framework: "Gemini agent threads"
+      tool_setup: "Literature search and the written paper proof."
+      cost:
+        wall_time: "one day"
+        spend_usd: "subscription-based"
+        hardware: "hosted"
+      prompting_notes: "Written briefs from the human and from the Claude session."
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4 v4.36.0 with Mathlib v4.36.0 (#print axioms). The agent reviewed the paper proof and wrote the Lean formalization."
+      cost:
+        wall_time: "one day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "local machine (Apple silicon laptop)"
+      prompting_notes: "The human set goals; the agents proposed, ran and checked the mathematics."
+  spend_usd: "subscription-based"
+  notes: "Directed by Doug Phillips."
+
+fidelity:
+  divergences: >-
+    σ is defined as the sum over Nat.divisors. The bound is stated for every ε in (0, 1/2) with an x₀ depending on ε,
+    which is stronger than x/(log x)^B for every B. The reciprocal sum is stated as Summable of the indicator of the
+    quasi-amicable set applied to 1/n (n = 0 is never quasi-amicable).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "No human mathematical review yet."
+
+alignment:
+  namespace: "QuasiAmicable"
+  statements:
+    - source: "Pollack–Pomerance 2013, remark after Theorem 1.2 (x/(log x)^B for every B, δ = 1)"
+      lean: "QuasiAmicable.quasiAmicable_count_le"
+      module: "Challenge"
+      status: proved
+      note: "Stated as x·exp(−(log x)^(1/2−ε)), which implies the expected bound."
+    - source: "Corollary: convergence of Σ 1/n over quasi-amicable n"
+      lean: "QuasiAmicable.quasiAmicable_reciprocal_summable"
+      module: "Challenge"
+      status: proved
+
+acknowledgements: "Mathlib; the Palomar registry; Paul Pollack and the amicable-numbers-lean formalization; Axiom Math's PrimeGapsLib."

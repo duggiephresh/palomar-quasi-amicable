@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuasiAmicable.quasiAmicable_count_le",
+    "QuasiAmicable.quasiAmicable_reciprocal_summable"
+  ],
+  "definition_names": [
+    "QuasiAmicable.sig",
+    "QuasiAmicable.IsPair",
+    "QuasiAmicable.IsQuasiAmicable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
