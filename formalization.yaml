@@ -44,8 +44,8 @@ sources:
       - "Paul Pollack"
     type: "preprint"
     location: "arXiv:2610.05661"
-    relationship: other
-    note: "The proof here adapts this argument for ordinary amicable numbers to the shift +1."
+    relationship: adapts
+    note: "The proof here adapts this argument for ordinary amicable numbers (σ(n) = σ(m) = n + m) to the shift +1."
   - title: "amicable-numbers-lean"
     type: "formalization"
     location: "https://github.com/twonth/amicable-numbers-lean (commit cf43f38c7e1ba46c7825a5d2a2f0ebe85865089c)"
